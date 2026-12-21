@@ -7,22 +7,22 @@
 <img style="float: left; margin: 0px 15px 15px 0px;" src="../graphics/textbubble.png"> <h2>00 Pre-Requisites</h2>
 
 The "Shut The Front Door" workshop is taught using the following components, which you will install and configure in the sections that follow. 
- 
-*(Note: TODO: Any notes you want.)*
+
 >REMINDER: If you do not have a backup of your current system make one now. Otherwise you are free to just take notes as you go through the course. Do not make any changes to your system if you do not have a backup. 
 
-For this workshop, you will use Microsoft Windows as the base workstation, although Apple and Linux operating systems can be used in production. You can <a href="https://developer.microsoft.com/en-us/windows/downloads/virtual-machines" target="_blank">download a Windows 10 Workstation Image for VirtualBox, Hyper-V, VMWare, or Parallels for free here.</a> 
-You can also <a href="https://azure.microsoft.com/en-us/free/cloud-services/search/?OCID=AID2100131_SEM_871a915e0cc5136508d3f19ece00850b:G:s&ef_id=871a915e0cc5136508d3f19ece00850b:G:s&msclkid=871a915e0cc5136508d3f19ece00850b" target="_blank">deploy a virtual machine in the cloud using a free trial of Microsoft Azure (up to $100 in cost) here</a>. 
+For this workshop, you will use Microsoft Windows 11 as the base workstation, although Apple and Linux operating systems can be used in production, and the data-layer module later in this course covers Linux-hosted PostgreSQL as well. You can <a href="https://www.microsoft.com/en-us/software-download/windows11" target="_blank">download a Windows 11 evaluation or installation image for VirtualBox, Hyper-V, VMWare, or Parallels for free here.</a> 
+You can also <a href="https://azure.microsoft.com/en-us/pricing/free-services" target="_blank">deploy a virtual machine in the cloud using a free trial of Microsoft Azure here</a>. 
 
 The other requirements are:
 
-- **Microsoft's Assesment and Planning (MAP) Tool**: This workshop uses the Microsoft Assessment and Planning tool to gain insight into the system(s) you are trying to protect and manage. You can <a href="https://www.microsoft.com/en-us/download/details.aspx?id=7826" target="_blank">download the software from Microsoft for free here,</a> and read the basics of it's use <a href="https://social.technet.microsoft.com/wiki/contents/articles/1640.microsoft-assessment-and-planning-map-toolkit-getting-started.aspx#GSG" target="_blank">here.</a> This tool is good for running on-demand system scans for many data points across the devies in a domain.
+- **Windows Security** (built into Windows 11): This workshop uses the built-in Windows Security app to review virus and threat protection, account protection, firewall, and device security settings. No download is required; Module 02 walks through where to find it and what to check. Microsoft's own guidance is that this built-in protection is enough for most users and recommends against running it alongside a second, third-party antivirus product.
 
-- **Microsoft's Safety Scanner**: This workshop uses the Microsoft Safety Scanner tool to find and remove most present threats on a system. You can <a href="https://www.microsoft.com/en-us/download/details.aspx?id=9905" target="_blank">download the software from Microsoft for free here.</a> This tool is good for on-demand scans, not as effective as Windows Security Scans.
+- **Microsoft Safety Scanner**: An on-demand scanning tool you can use in addition to Windows Security to find and remove malware already on a system. You can <a href="https://learn.microsoft.com/en-us/defender-endpoint/safety-scanner-download" target="_blank">download the current build from Microsoft for free here.</a> It does not replace real-time antivirus protection and expires 10 days after download, so re-download it each time you use it.
 
-- **Microsoft's Malicious Software Removal Tool (MSRT)**: This workshop uses the Microsoft Malicious Software Removal tool to find and remove most common threats on a system. You can <a href="https://docs.microsoft.com/en-us/windows/security/threat-protection/intelligence/safety-scanner-download" target="_blank">download the software from Microsoft for free here.</a> This is another good on-demand tool, small and targeted to the most common known threats. Not as effective as Microsoft's Safety Scanner.
+- **Microsoft Malicious Software Removal Tool (MSRT)**: A small, targeted, monthly-updated tool for removing a short list of the most common and prevalent malware families. <a href="https://support.microsoft.com/en-us/topic/890830" target="_blank">Read more about it and how it is delivered here.</a> It is complementary to, not a replacement for, Windows Security.
 
+> NOTE: The Microsoft Assessment and Planning (MAP) Toolkit, previously referenced in earlier versions of this workshop, has been retired by Microsoft (development ended in 2019 and the download page now states there is no support available for it). For hardware/software inventory and migration assessment, Microsoft now points customers to <a href="https://learn.microsoft.com/en-us/azure/migrate/migrate-services-overview" target="_blank">Azure Migrate</a>, or for a quick local inventory you can use the built-in <a href="https://learn.microsoft.com/en-us/windows/win32/msi/system-information" target="_blank">System Information tool (msinfo32)</a> and PowerShell, both covered in Module 02.
 
 <p><img style="float: left; margin: 0px 15px 15px 0px;" src="../graphics/geopin.png"><b >Next Steps</b></p>
 
-Next, Continue to <a href="https://github.com/BuckWoody/presentations/blob/master/courses/shut-the-front-door/modules/Module01.md" target="_blank"><i> 01 - Module</i></a>.
+Next, Continue to <a href="Module01.md" target="_blank"><i> 01 - Module</i></a>.
