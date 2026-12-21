@@ -25,6 +25,7 @@ Courses, presentations, blog posts and lab notebooks. Each folder has its own RE
 
 ## Blogs
 
+- [The Front Door Isn't the Only Door Anymore](blogs/shut-the-front-door-data-ai-security/README.md) - why data layer and AI agentic security belong in the same course as user security
 - [Kubernetes Application to Azure SQL DB](blogs/kubernetes-to-azure-sql/README.md)
 - [Using Microsoft Azure OpenAI and SQL Server Machine Learning Services](blogs/azure-openai-sql-ml/azure-openai-sql-ml.ipynb)
 
