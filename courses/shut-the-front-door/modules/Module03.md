@@ -46,7 +46,7 @@ Create a section in your system notes for each system you evaluate. Using the fo
 <br>
 <h2 id="SelfAudit"><img style="float: left; margin: 0px 15px 15px 0px;" src="../graphics/pencil2.png">3.2 Self-Auditing</h2>
 
-Secure behaviors are as important as having a secure device. Users are the first line of defense and secure environments, so giving them concrete steps they can follow is essential to ensuring a secure environment. Along with the information you learned in [Module 01](https://github.com/BuckWoody/presentations/blob/master/courses/shut-the-front-door/modules/Module01.md), the following activities can assist you in creating a sense of personal responsibility for security in your organization.
+Secure behaviors are as important as having a secure device. Users are the first line of defense and secure environments, so giving them concrete steps they can follow is essential to ensuring a secure environment. Along with the information you learned in [Module 01](Module01.md), the following activities can assist you in creating a sense of personal responsibility for security in your organization.
 
 <p><img style="float: left; margin: 0px 15px 15px 0px;" src="../graphics/point1.png"><b>Activity: Cyber Hygiene Audit</b></p>
 
@@ -59,7 +59,7 @@ In this step you will provide each user a Security Audit Checklist they can use 
 
 <p><img style="float: left; margin: 0px 15px 15px 0px;" src="../graphics/checkmark.png"><b>Steps</b></p>
 <p><img style="float: left; margin: 0px 15px 15px 0px;" src="../graphics/checkbox.png">  Do you have a unique credentials for all online accounts? </p>
-<p><img style="float: left; margin: 0px 15px 15px 0px;" src="../graphics/checkbox.png">  How often do you change your passwords? (<a href="https://www.vericlouds.com/nist-password-guidelines-2021-challenging-traditional-password-management/#:~:text=NIST%202021%20Best%20Practices%201%20Minimum%20Password%20Length.,NIST%20guidelines.%203%20Use%20A%20Password%20Manager.%20">NIST recommends having no change requirements?)</p>
+<p><img style="float: left; margin: 0px 15px 15px 0px;" src="../graphics/checkbox.png">  How often do you change your passwords? (<a href="https://pages.nist.gov/800-63-4/sp800-63b.html">NIST's current guidance, SP 800-63B-4, recommends against mandatory periodic changes</a> for passwords that haven't been compromised — favoring length and uniqueness instead.)</p>
 <p><img style="float: left; margin: 0px 15px 15px 0px;" src="../graphics/checkbox.png">  Are your passwords <a href="https://security.harvard.edu/use-strong-passwords">strong?</a></p>
 <p><img style="float: left; margin: 0px 15px 15px 0px;" src="../graphics/checkbox.png">  Do you have a backup of your data?</p>
 <p><img style="float: left; margin: 0px 15px 15px 0px;" src="../graphics/checkbox.png">  Do you allow auto-filling of web forms? (<a href="https://www.techadvisory.org/2019/01/the-dangers-of-autocomplete-passwords/">Why is this dangerous?</a>) </p>
@@ -107,4 +107,4 @@ In this Activity you will review several resources to create your own maintenanc
     <li><a href="https://www.nytimes.com/wirecutter/guides/simple-online-security/" target="_blank">Simple Online Security</a></li>            
 </ul>
 
-Next, Continue to <a href="https://github.com/BuckWoody/presentations/blob/master/courses/shut-the-front-door/modules/SecurityAuditChecklist-Edge.md" target="_blank"><i> Security Audit Checklist</i></a>.
+Next, Continue to <a href="Module04.md" target="_blank"><i> Module 04: Securing the Data Layer</i></a>.

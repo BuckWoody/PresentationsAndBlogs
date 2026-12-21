@@ -1,6 +1,6 @@
 # Security Audit Checklist
 
-#### <i>From the Security Course <a href="https://github.com/BuckWoody/presentations/tree/master/courses/shut-the-front-door">"Shut the Front Door"</a> by Buck Woody and David Seis</i>
+#### <i>From the Security Course <a href="../README.md">"Shut the Front Door"</a> by Buck Woody and David Seis</i>
 
 <p style="border-bottom: 1px solid lightgrey;"></p>
 
@@ -17,6 +17,8 @@ Here are a few basic areas you should cover in a Security Audit:
   <dt><a href="#Scans" target="_blank">04 - Virus and Malware Scans<dt>
   <dt><a href="#Ports" target="_blank">05 - Firewalls and Ports<dt>
   <dt><a href="#Web" target="_blank">06 - Browser, E-Mail and Internet-Facing Assets<dt>
+  <dt><a href="#DataLayer" target="_blank">07 - Data Layer Security (SQL Server and PostgreSQL)<dt>
+  <dt><a href="#AIAgentic" target="_blank">08 - AI Agentic Security<dt>
 
 </dl>
 <p style="border-bottom: 1px solid lightgrey;"></p>
@@ -87,7 +89,7 @@ Not all attacks are immediately visible. You should continue your security audit
 
 
 
-<h2 id="Port"><img style="float: left; margin: 0px 15px 15px 0px;" src="../graphics/pencil2.png">05 - Firewalls and Ports</h2>
+<h2 id="Ports"><img style="float: left; margin: 0px 15px 15px 0px;" src="../graphics/pencil2.png">05 - Firewalls and Ports</h2>
 Securing the perimeter. You should continue your security audit by guiding the user through a firewall check, reinforcing their understanding of the purpose of the firewall and how to ensure it as effective as possible. 
 <br>
 <p><img style="float: left; margin: 0px 15px 15px 0px;" src="../graphics/point1.png">Activity: Checklist for Firewalls and Ports</p>
@@ -117,10 +119,49 @@ Arguably the best, and also most dangerous, part of using a computer is when it 
 
 
 
+<h2 id="DataLayer"><img style="float: left; margin: 0px 15px 15px 0px;" src="../graphics/pencil2.png">07 - Data Layer Security (SQL Server and PostgreSQL)</h2>
+The database is usually the attacker's real objective, not just another asset on the network. Finish your technical audit by reviewing the database tier against <a href="Module04.md">Module 04</a>'s guidance for whichever platform(s) you run.
+<br>
+<p><img style="float: left; margin: 0px 15px 15px 0px;" src="../graphics/point1.png"><b>Activity: Checklist for Data Layer Security</b></p>
+
+>The following items are a base-level audit for each database instance. You should enhance this list with the full <a href="https://www.cisecurity.org/benchmark/microsoft_sql_server" target="_blank">CIS SQL Server</a> or <a href="https://www.cisecurity.org/benchmark/postgresql" target="_blank">CIS PostgreSQL</a> benchmark for your environment:
+<p><img style="margin: 0px 15px 15px 0px;" src="../graphics/checkbox.png">  Confirm the instance is not directly reachable from the internet, and sits behind a firewall.</p>
+<p><img style="margin: 0px 15px 15px 0px;" src="../graphics/checkbox.png">  Confirm strong, unique credentials are used for every login; for SQL Server, confirm the <code>sa</code> account is disabled or has a strong unique password, and prefer <a href="https://learn.microsoft.com/en-us/azure/azure-sql/database/authentication-aad-overview" target="_blank">Microsoft Entra authentication</a> where available. For PostgreSQL, confirm <code>pg_hba.conf</code> uses <code>scram-sha-256</code> rather than <code>trust</code> or plain <code>password</code> on any network-reachable rule. See <a href="https://learn.microsoft.com/en-us/sql/relational-databases/security/sql-server-security-best-practices" target="_blank">SQL Server security best practices</a> and the <a href="https://www.postgresql.org/docs/current/auth-pg-hba-conf.html" target="_blank">PostgreSQL pg_hba.conf reference</a>.</p>
+<p><img style="margin: 0px 15px 15px 0px;" src="../graphics/checkbox.png">  Confirm data is encrypted in transit (TLS/SSL enforced, and for PostgreSQL clients, <code>sslmode=verify-full</code>) and at rest (SQL Server: <a href="https://learn.microsoft.com/en-us/sql/relational-databases/security/encryption/transparent-data-encryption" target="_blank">TDE</a>; PostgreSQL: disk/cloud-provider encryption).</p>
+<p><img style="margin: 0px 15px 15px 0px;" src="../graphics/checkbox.png">  Confirm the most sensitive columns (SSNs, payment data, health data) use column-level or end-to-end encryption, such as SQL Server's <a href="https://learn.microsoft.com/en-us/sql/relational-databases/security/encryption/always-encrypted-database-engine" target="_blank">Always Encrypted</a> or PostgreSQL's <code>pgcrypto</code> extension.</p>
+<p><img style="margin: 0px 15px 15px 0px;" src="../graphics/checkbox.png">  Confirm application and service accounts connect with least privilege (not <code>sysadmin</code>/<code>db_owner</code> or PostgreSQL superuser), and that application code uses parameterized queries everywhere, with no dynamic SQL built from unvalidated input.</p>
+<p><img style="margin: 0px 15px 15px 0px;" src="../graphics/checkbox.png">  Confirm Row-Level Security and/or Dynamic Data Masking are applied where appropriate, and that auditing/threat detection is enabled (Microsoft Defender for SQL, or the <code>pgAudit</code> extension for PostgreSQL).</p>
+<p><img style="margin: 0px 15px 15px 0px;" src="../graphics/checkbox.png">  Confirm the database engine and host OS are on a supported, patched version, and that backup restores are never performed from an untrusted or unverified source.</p>
+<p style="border-bottom: 1px solid lightgrey;"></p>
+
+
+
+
+<h2 id="AIAgentic"><img style="float: left; margin: 0px 15px 15px 0px;" src="../graphics/pencil2.png">08 - AI Agentic Security</h2>
+Any AI assistant, agent, or Copilot connected to your systems is a new principal with its own permissions and attack surface. Review each one against <a href="Module05.md">Module 05</a>'s guidance.
+<br>
+<p><img style="float: left; margin: 0px 15px 15px 0px;" src="../graphics/point1.png"><b>Activity: Checklist for AI Agentic Security</b></p>
+
+>The following items are a base-level audit for each AI agent, assistant, or automation connected to your environment:
+<p><img style="margin: 0px 15px 15px 0px;" src="../graphics/checkbox.png">  Confirm the agent runs under its own scoped identity (not a shared service account or a human's own credentials), with least-privilege access to only the data and tools its task requires.</p>
+<p><img style="margin: 0px 15px 15px 0px;" src="../graphics/checkbox.png">  Confirm any high-impact action (sending data externally, deleting records, spending money, changing permissions) requires explicit human approval before it executes.</p>
+<p><img style="margin: 0px 15px 15px 0px;" src="../graphics/checkbox.png">  Confirm the agent does not blindly execute instructions found inside content it reads (email, web pages, documents, tool output) — treat all of it as untrusted input, the same discipline as SQL injection prevention.</p>
+<p><img style="margin: 0px 15px 15px 0px;" src="../graphics/checkbox.png">  Confirm connected tools and plugins (including MCP servers) are explicitly allow-listed rather than "allow all," and that tool calls are logged for audit.</p>
+<p><img style="margin: 0px 15px 15px 0px;" src="../graphics/checkbox.png">  Confirm production agent activity is monitored for anomalous tool calls or data access, the same way you'd monitor network and database activity.</p>
+<p><img style="margin: 0px 15px 15px 0px;" src="../graphics/checkbox.png">  Confirm the systems an agent connects to are independently patched and hardened — don't rely on the AI model itself as your only line of defense. See <a href="https://genai.owasp.org/owasp-top-10-for-agentic-applications" target="_blank">OWASP Top 10 for Agentic Applications</a> for a fuller list to audit against.</p>
+<p style="border-bottom: 1px solid lightgrey;"></p>
+
+
+
+
 <p><img style="margin: 0px 15px 15px 0px;" src="../graphics/owl.png"><b>For Further Study</b></p>
 <ul>
-    <li><a href="https://nvd.nist.gov/">NIST National Vulnerability Database<a></li> 
-    <li><a href="https://www.microsoft.com/en-us/videoplayer/embed/RE3Fq1Y"></a>Firewall and network protection resource video</li>
+    <li><a href="https://nvd.nist.gov/">NIST National Vulnerability Database</a></li> 
+    <li><a href="https://www.cisecurity.org/benchmark/microsoft_sql_server" target="_blank">CIS Microsoft SQL Server Benchmark</a></li>
+    <li><a href="https://www.cisecurity.org/benchmark/postgresql" target="_blank">CIS PostgreSQL Benchmark</a></li>
+    <li><a href="https://genai.owasp.org/llm-top-10/" target="_blank">OWASP Top 10 for Large Language Model Applications</a></li>
+    <li><a href="https://genai.owasp.org/owasp-top-10-for-agentic-applications" target="_blank">OWASP Top 10 for Agentic Applications</a></li>
+    <li><a href="https://atlas.mitre.org/" target="_blank">MITRE ATLAS</a></li>
 </ul>
 
-Congratulations! You have completed this Audit - ensure you set the next schedule to complete the Audit for the Edge systems and Users at this time.
+Congratulations! You have completed this Audit - ensure you set the next schedule to complete the Audit for the Edge systems, Users, Data Layer, and AI Agents at this time.

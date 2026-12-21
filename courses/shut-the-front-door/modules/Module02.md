@@ -14,7 +14,7 @@ You'll cover these topics in this Module of the workshop:
 <dl>
   <dt><a href="#WindowsUpdate" target="_blank">2.1 - Windows Update</a></dt>
   <dt><a href="#WindowsSecurity" target="_blank">2.2 - Windows Security</a></dt>
-  <dt><a href="#MAP" target="_blank">2.3 - Windows MAP Tool</a></dt>
+  <dt><a href="#Inventory" target="_blank">2.3 - Asset Inventory (MAP Toolkit Retired)</a></dt>
 </dl>
 
 <br>
@@ -27,7 +27,7 @@ You'll cover these topics in this Module of the workshop:
 
 > NOTE: Your organization may have a central policy, method or process for updating the operating system and any software installed on workstations. Ensure that you are not violating any of those polcies or processes prior to continuing. 
 
-More information on the [Microsoft Update utility is here](https://docs.microsoft.com/en-us/windows/deployment/update/waas-wu-settings). You should understand the settings it has, and how it affects a system before you run it. 
+More information on the [Windows Update settings is here](https://learn.microsoft.com/en-us/windows/deployment/update/waas-wu-settings). You should understand the settings it has, and how it affects a system before you run it. 
 
 <br>
 <p><img style="float: left; margin: 0px 15px 15px 0px;" src="../graphics/point1.png"><b>Activity: Update a Windows System</b></p>
@@ -49,7 +49,7 @@ More information on the [Microsoft Update utility is here](https://docs.microsof
 <p><img style="float: left; margin: 0px 15px 15px 0px;" src="../graphics/checkbox.png"> Press the Winodws key to open the search function. Type "Windows Update" and open the Settings app that checks for updates.</p>  
 <p><img style="float: left; margin: 0px 15px 15px 0px;" src="../graphics/checkbox.png"> In the case where the updater displays that there are pending updates, apply them. 
 <p><img style="float: left; margin: 0px 15px 15px 0px;" src="../graphics/checkbox.png"> In the case where the updater displays that all updates are current, click the option to "Search for updates" to ensure that message is current.</p>
-<p><img style="float: left; margin: 0px 15px 15px 0px;" src="../graphics/checkbox.png"> In the case of an error when trying to apply updates, follow the steps </a href="https://support.microsoft.com/en-us/sbs/windows/fix-windows-update-errors-18b693b5-7818-5825-8a7e-2a4a37d6d787"> in this Microsoft Support article to correct them</a>.</p>
+<p><img style="float: left; margin: 0px 15px 15px 0px;" src="../graphics/checkbox.png"> In the case of an error when trying to apply updates, follow the steps <a href="https://support.microsoft.com/en-us/topic/18b693b5-7818-5825-8a7e-2a4a37d6d787">in this Microsoft Support article to correct them</a>.</p>
 
 <br>
 <p style="border-bottom: 1px solid lightgrey;"></p>
@@ -61,7 +61,7 @@ The Windows Security application can help ensure your computer is protected from
 - Virus and threat protection: Information and access to antivirus, ransomware protection, and settings and notifications including Controlled folder access and sign-in to Microsoft OneDrive.
 - Account protection: Information and access to sign-in and account protection settings.
 - Firewall and network protection: Information and access to firewall settings, including Windows Defender Firewall.
-- Application and browser control: Controls Windows Defender SmartScreen settings and Exploit protection mitigations.
+- Application and browser control: Controls Windows Defender SmartScreen settings, Smart App Control (which blocks untrusted or unsigned apps on a clean Windows 11 install), and Exploit protection mitigations.
 - Device security: Provides access to built-in device security settings.
 - Device performance and health: Information about drivers, storage space, and general Windows Update issues.
 - Family options: Includes access to parental controls along with tips and information for keeping kids safe online.
@@ -106,6 +106,7 @@ The Windows Security application can help ensure your computer is protected from
 <p><img style="float: left; margin: 0px 15px 15px 0px;" src="../graphics/checkbox.png">  Click App & Browser Control</p>
 <p><img style="float: left; margin: 0px 15px 15px 0px;" src="../graphics/checkbox.png">  Ensure reputation-based protections are all enabled.</p>
 <p><img style="float: left; margin: 0px 15px 15px 0px;" src="../graphics/checkbox.png">  Ensure Exploit protection settings are all "On" by Default (except image randomization)</p>
+<p><img style="float: left; margin: 0px 15px 15px 0px;" src="../graphics/checkbox.png">  On a clean Windows 11 install, check whether <a href="https://www.microsoft.com/en-us/windows/learning-center/windows-11-security-features">Smart App Control</a> is on. It blocks apps without a trusted signature or good reputation from running at all. It can only be turned on from a clean install (or, on recent updates, toggled by an admin without reinstalling) — if it's already off on an existing machine you can't simply flip it back on.</p>
 <p><img style="float: left; margin: 0px 15px 15px 0px;" src="../graphics/checkbox.png">  Consider using Microsoft's Defender Application guard with Edge for a very secure browsing environment. (not avaliable on all devices)</p>
 <p><img style="float: left; margin: 0px 15px 15px 0px;" src="../graphics/checkbox.png">  Watch <A href="https://www.microsoft.com/en-us/videoplayer/embed/RE4rsD6">This video from Microsoft</a> to help understand the role of application and browser control. </p>
 
@@ -125,20 +126,22 @@ The Windows Security application can help ensure your computer is protected from
 <br>
 <p style="border-bottom: 1px solid lightgrey;"></p>
 
-<h2 id="WindowsSecurity"><img style="float: left; margin: 0px 15px 15px 0px;" src="../graphics/pencil2.png">2.3 Windows MAP Tool</h2>
-<p>The Microsoft Assessment and Planning (MAP) Toolkit can be used to get an inventory of one or more systems on your network. It creates reports that you can use for more than a single system.</p>
+<h2 id="Inventory"><img style="float: left; margin: 0px 15px 15px 0px;" src="../graphics/pencil2.png">2.3 Asset Inventory (MAP Toolkit Retired)</h2>
+<p>You can't secure what you don't know you have. Earlier versions of this workshop used the Microsoft Assessment and Planning (MAP) Toolkit to inventory systems on a network. <b>Microsoft retired the MAP Toolkit</b> — development ended in 2019 and its current download page states there is no support available for the application. Use the following tools instead, depending on scale.</p>
 
-> NOTE: You may need Domain or Local system administrator rights to perform this scan, so ensure you coordinate this tool with your organization's IT Team. 
+> NOTE: You may need Domain or Local system administrator rights to perform some of these scans, so ensure you coordinate with your organization's IT Team. 
 
-<p><img style="float: left; margin: 0px 15px 15px 0px;" src="../graphics/point1.png"><b>Activity: Read the example reports</b></p>
-The MAP toolkit is useful in hardware and software inventorying as well as systems upgrading. Using this tool will help in a variety of ways.
+<p><img style="float: left; margin: 0px 15px 15px 0px;" src="../graphics/point1.png"><b>Activity: Inventory your system</b></p>
+An accurate hardware and software inventory is the foundation for patching, vulnerability management, and knowing your attack surface.
 
 <p><img style="margin: 0px 15px 15px 0px;" src="../graphics/checkmark.png"><b>Description</b></p>
-Run the MAP tool or review the different example reports run through the MAP tool to see what benefit it could be in your situation.
+In this step you'll inventory a single system with built-in tools, and learn where to look for inventorying many systems at once.
 
 <p><img style="margin: 0px 15px 15px 0px;" src="../graphics/checkmark.png"><b>Steps</b></p>
-<p><img style="float: left; margin: 0px 15px 15px 0px;" src="../graphics/checkbox.png">  Go to <a href="https://social.technet.microsoft.com/wiki/contents/articles/1640.microsoft-assessment-and-planning-map-toolkit-getting-started.aspx#GSG">this link</a> to read about the setup, use, and interpretation of the MAP toolkit reports. 
-<p><img style="float: left; margin: 0px 15px 15px 0px;" src="../graphics/checkbox.png">  OPTIONAL: <a href="https://www.microsoft.com/en-us/download/details.aspx?id=7826" target="_blank">download the MAP toolkit from Microsoft for free here.</a> Review the sample reports and run a scan of your own system.</p>
+<p><img style="float: left; margin: 0px 15px 15px 0px;" src="../graphics/checkbox.png">  For a single system: press the Windows key, search for <i>"System Information"</i> (msinfo32), and review the hardware and software summary it produces.</p>
+<p><img style="float: left; margin: 0px 15px 15px 0px;" src="../graphics/checkbox.png">  For a scriptable software inventory, <a href="https://devblogs.microsoft.com/scripting/use-powershell-to-find-installed-software/">use the PowerShell commands described here</a> to list installed applications and versions.</p>
+<p><img style="float: left; margin: 0px 15px 15px 0px;" src="../graphics/checkbox.png">  For inventorying and assessing many systems on a network (what MAP Toolkit used to do), use <a href="https://learn.microsoft.com/en-us/azure/migrate/migrate-services-overview" target="_blank">Azure Migrate</a>, Microsoft's current tool for discovery, assessment, and migration planning across a fleet of servers.</p>
+<p><img style="float: left; margin: 0px 15px 15px 0px;" src="../graphics/checkbox.png">  To find and prioritize vulnerabilities across your inventoried devices, review <a href="https://learn.microsoft.com/en-us/defender-vulnerability-management/defender-vulnerability-management" target="_blank">Microsoft Defender Vulnerability Management</a>.</p>
 
 <br>
 <p style="border-bottom: 1px solid lightgrey;"></p>
@@ -146,8 +149,9 @@ Run the MAP tool or review the different example reports run through the MAP too
 <br>
 <p><img style="margin: 0px 15px 15px 0px;" src="../graphics/owl.png"><b>For Further Study</b></p>
 <ul>
-    <li><a href="https://community.windows.com/en-us/videos/windows-security-the-dashboard-for-device-protections/e_Z2bk7Cp1g?from=search" target="_blank">Windows Security: The dashboard for device protections</a></li>
-    <li><a href="https://community.windows.com/en-us/videos/meet-marcus-security-made-simple-with-windows-10-in-s-mode/VvAPQTtd-M8?from=search" target="_blank">Meet Marcus: Security made simple with Windows 10 in S mode</a></li>
+    <li><a href="https://www.microsoft.com/en-us/windows/learning-center/windows-11-security-features" target="_blank">Windows 11 security features overview (Microsoft)</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/windows/security/book/application-security-application-and-driver-control" target="_blank">Windows application and driver control, including Smart App Control (Microsoft Learn)</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/defender-vulnerability-management/defender-vulnerability-management" target="_blank">Microsoft Defender Vulnerability Management</a></li>
 </ul>
 
-Next, Continue to <a href="https://github.com/BuckWoody/presentations/blob/master/courses/shut-the-front-door/modules/Module03.md" target="_blank"><i>Module 03: Security Processes and Procedures</i></a>.
+Next, Continue to <a href="Module03.md" target="_blank"><i>Module 03: Security Processes and Procedures</i></a>.
